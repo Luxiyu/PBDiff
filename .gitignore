@@ -1,0 +1,17 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# macOS / OS artifacts
+.DS_Store
+._*
+Thumbs.db
+
+# Inference outputs & local weights
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.log

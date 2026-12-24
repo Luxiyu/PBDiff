@@ -1,0 +1,35 @@
+{
+  "image_size": 512,
+  "coarse_threshold": 0.5,
+  "global_estimator": {
+    "encoder_name": "tu-vit_base_patch16_224.augreg_in21k",
+    "in_channels": 3,
+    "classes": 1
+  },
+  "proposal": {
+    "patch_size": 64,
+    "uncertainty_prob_min": 0.3,
+    "uncertainty_prob_max": 0.7,
+    "pre_nms_topk_per_branch": 256,
+    "global_iou_thr": 0.2,
+    "max_dir_ray_patches": 8,
+    "max_uncertainty_patches": 16,
+    "max_gt_hard_patches": 8
+  },
+  "local_refiner": {
+    "in_channels": 5,
+    "model_channels": 128,
+    "out_channels": 1,
+    "num_res_blocks": 2,
+    "channel_mult": [1, 2, 4, 4],
+    "attention_strides": [4, 8],
+    "attention_type": "pclcg",
+    "pclcg_prior_channels": 8,
+    "pclcg_strip_kernel": 9,
+    "num_timesteps": 6,
+    "learn_time_embd": true,
+    "beta_start": 0.8,
+    "beta_stop": 0.0,
+    "batch_max": 1024
+  }
+}
